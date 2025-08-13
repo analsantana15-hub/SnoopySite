@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Snoopy</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <h1>Bem-vindo à nossa loja</h1>
+    <nav>
+        <ul>
+            <li><a href="#inicio">Início</a></li>
+            <li><a href="#sobre">Sobre</a></li>
+            <li><a href="#contato">Contato</a></li>
+        </ul>
+    </nav>
+</header>
+
+<main>
+    <section id="inicio">
+        <h2>Início</h2>
+        <p>Aqui nós temos roupas, acessórios e utensílios.</p>
+
+        <div class="carrossel">
+            <button class="btn-anterior" onclick="mudarSlide(-1)">❮</button>
+
+            <div class="slides">
+                <img src="snoopy1.avif" class="slide" alt="Camisas">
+                <img src="snoopy2.webp" class="slide" alt="Utensílios">
+                <img src="snoopy3.jpg" class="slide" alt="Acessórios">
+                <img src="snoopy4.webp" class="slide" alt="Acessórios">
+                <img src="snoopy5.jpg" class="slide" alt="Acessórios">
+                <img src="snoopy6.avif" class="slide" alt="Acessórios">
+                <img src="snoopy8.webp" class="slide" alt="Acessórios">
+            </div>
+
+            <button class="btn-proximo" onclick="mudarSlide(1)">❯</button>
+        </div>
+    </section>
+
+    <section class="snoopy" id="sobre">
+        <h2>Sobre</h2>
+        <p>
+            Bem-vindo à Loja Snoopy, o lugar perfeito para fãs do personagem mais querido do mundo!
+            Aqui você encontra uma seleção exclusiva de roupas, acessórios e utensílios inspirados no universo encantador do Snoopy e seus amigos.
+        </p>
+        <p>
+            Nossa missão é trazer alegria e estilo para o seu dia a dia, com produtos de qualidade que celebram a diversão, a amizade e a criatividade.
+            Seja para presentear alguém especial ou para se mimar, nossa loja oferece opções que combinam com todos os gostos e idades.
+        </p>
+        <p>
+            Explore nossa coleção e faça parte dessa turma animada que ama o Snoopy tanto quanto você!
+        </p>
+        <img src="snoopy7.jpg" alt="Imagem sobre a loja">
+    </section>
+
+    <section id="contato">
+        <h2>Contato</h2>
+        <form class="panel" onsubmit="return enviarFormulario(event)">
+            <div class="quadro-com-borda">
+                <label>
+                    Nome<br>
+                    <input type="text" name="nome" placeholder="Seu nome" required>
+                </label><br>
+                <label>
+                    Email<br>
+                    <input type="email" name="email" placeholder="seu@email.com" required>
+                </label><br>
+                <label>
+                    Mensagem<br>
+                    <textarea name="mensagem" placeholder="Como podemos ajudar?" required></textarea>
+                </label><br>
+                <button class="btn" type="submit">Enviar</button>
+            </div>
+        </form>
+        <p id="msg" aria-live="polite" style="margin-top:8px;"></p>
+    </section>
+</main>
+
+<footer>
+    <p>&copy; Snoopy.</p>
+</footer>
+
+<script>
+    let slideAtual = 0;
+    const slides = document.querySelectorAll('.slide');
+
+    function mostrarSlide(index) {
+        slides.forEach(slide => slide.classList.remove('ativo'));
+        slideAtual = (index + slides.length) % slides.length;
+        slides[slideAtual].classList.add('ativo');
+    }
+
+    function mudarSlide(direcao) {
+        mostrarSlide(slideAtual + direcao);
+    }
+
+    mostrarSlide(slideAtual);
+</script>
+
+</body>
+</html>
